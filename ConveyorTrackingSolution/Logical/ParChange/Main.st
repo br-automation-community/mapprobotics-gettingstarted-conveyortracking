@@ -87,13 +87,30 @@ PROGRAM _INIT
 	ProcessParam_TrkFrmSelectionFeat.Mode := mcPPM_READ;
 	
 	// ------------------------------------------------------------------------------------------------
+	
+	// ------------------------------------------------------------------------------------------------
+	// Optional: Change selection area position during pick-and-place execution (for gAxesGroup_D4r1100R_1)
+	
+	SelectionAreaContainer.AreaFilter.DataAddress := ADR(SelectionAreaFilters);
+	SelectionAreaContainer.AreaFilter.NumberOfArrayElements := 1;
+	SelectionAreaFilters[0].Area.DataAddress := ADR(SelectionAreasInFilter1);
+	SelectionAreaFilters[0].Area.NumberOfArrayElements := 1;
 
+	ProcessParam_SelSelectionAreas.Component := ADR(gAxesGroup_D4r1100R_1);
+	ProcessParam_SelSelectionAreas.AdvancedParameters.Name := 'Feature_TrkFrmSel_D4r1100R_X/PickPositionSelector';
+	ProcessParam_SelSelectionAreas.DataAddress := ADR(SelectionAreaContainer);
+	ProcessParam_SelSelectionAreas.DataType := mcCFG_AXGRP_FEAT_TRKFRM_SEL_AREA;
+	ProcessParam_SelSelectionAreas.Mode := mcPPM_READ;
+	
+	// ------------------------------------------------------------------------------------------------
+	
 END_PROGRAM
 
 
 PROGRAM _CYCLIC
 
 	ProcessParam_TrkFrmSelectionFeat();
+	ProcessParam_SelSelectionAreas();
 	 
 END_PROGRAM
 

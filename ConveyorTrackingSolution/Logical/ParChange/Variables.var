@@ -16,3 +16,10 @@ VAR
 	TrkFrmSelConfig_Sel2Areas : ARRAY[0..1] OF McAGFTFSSFSFSAAreaType;
 	TrkFrmSelConfig_Sel2TrkPaths : ARRAY[0..1] OF McCfgReferenceType;
 END_VAR
+(*Change the selection areas for one selector (while motion program is running)*)
+VAR
+	SelectionAreaContainer : McCfgAxGrpFeatTrkFrmSelAreaType;
+	SelectionAreaFilters : ARRAY[0..0] OF McAGFTFSAAreaFltrType;
+	SelectionAreasInFilter1 : ARRAY[0..0] OF McAGFTFSSFSFSAAreaType;
+	ProcessParam_SelSelectionAreas : MC_BR_ProcessParam;
+END_VAR
