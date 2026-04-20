@@ -1935,12 +1935,31 @@ TYPE
 		Type : McACELCPosTzEnum; (*Transition zone selector setting*)
 		TzUser : McACELCPosTzTzUserType; (*Type mcACELCPT_TZUSER settings*)
 	END_STRUCT;
+	McACELCStalDetEnum :
+		( (*Stall detection selector setting*)
+		mcACELCSD_NOT_USE := 0, (*Not used - Stall detection is inactive*)
+		mcACELCSD_USE := 1 (*Used - Stall detection is active after given stall detection time*)
+		);
+	McACELCStalDetUseType : STRUCT (*Type mcACELCSD_USE settings*)
+		StallDetectionTime : REAL; (*Encoderless control: Stall detection time [s]*)
+	END_STRUCT;
+	McACELCStalDetType : STRUCT (*Encoderless control: Stall detection*)
+		Type : McACELCStalDetEnum; (*Stall detection selector setting*)
+		Used : McACELCStalDetUseType; (*Type mcACELCSD_USE settings*)
+	END_STRUCT;
+	McACELCInvAdjType : STRUCT (*Encoderless control: Inverter parameters of characteristic current-voltage curve*)
+		GainFactor : REAL; (*Encoderless control: Inverter Amplification factor*)
+		Exponent : REAL; (*Encoderless control: Inverter Exponent [1/A]*)
+	END_STRUCT;
 	McACELCPosType : STRUCT (*Type mcAELNEECM_EL_POS_CTRL settings*)
 		SetCurrent : McACELCSetCurType; (*Encoderless control: Set current direct component*)
 		Tl : McACELCPosTlType; (*Encoderless control: Transition level*)
 		Tz : McACELCPosTzType; (*Encoderless control: Transition zone*)
 		KeepHoming : McACELCKeepHomeType; (*Keep homing status when controller is switched off*)
 		KeepPhasing : McACELCKeepPhaseType; (*Keep phasing status when controller is switched off*)
+		TransferTime : REAL; (*Encoderless control: Transfer time [s]*)
+		StallDetection : McACELCStalDetType; (*Encoderless control: Stall detection*)
+		InverterAdjustment : McACELCInvAdjType; (*Encoderless control: Inverter parameters of characteristic current-voltage curve*)
 	END_STRUCT;
 	McAELNoEncELCtrlModType : STRUCT (*Encoderless control mode*)
 		Type : McAELNoEncELCtrlModEnum; (*Encoderless control mode selector setting*)
@@ -2371,12 +2390,18 @@ TYPE
 		mcAHMKD_NO := 0, (*No - mcSWITCH_OFF*)
 		mcAHMKD_YES := 1 (*Yes - mcSWITCH_ON*)
 		);
+	McAHRPUBDUEnum :
+		( (*Unit of reference pulse blocking distance*)
+		mcAHRPUBDU_MEAS_UNIT := 0, (*Measurement units - Reference pulse blocking distance in measurement units*)
+		mcAHRPUBDU_ENC_REV := 1 (*Encoder revolutions - Reference pulse blocking distance in encoder revolutions*)
+		);
 	McAHModDirRefPUseType : STRUCT (*Type mcAHMDRP_USE settings*)
 		HomingVelocity : REAL; (*Speed which is used while searching for the homing event (e.g. after reference switch has been reached) [measurement units/s]*)
 		Acceleration : REAL; (*Acceleration for homing movement [measurement units/s²]*)
 		HomingDirection : McAHModHomeDirEnum; (*Movement direction in which the homing event is evaluated*)
 		KeepDirection : McAHModKeepDirEnum; (*Keep direction (move only in one direction)*)
-		ReferencePulseBlockingDistance : LREAL; (*Distance for blocking the activation of triggering reference pulse [measurement units]*)
+		ReferencePulseBlockingDistance : LREAL; (*Distance for blocking the activation of triggering reference pulse*)
+		BlockingDistanceUnit : McAHRPUBDUEnum; (*Unit of reference pulse blocking distance*)
 	END_STRUCT;
 	McAHModDirRefPType : STRUCT (*Use reference pulse of encoder*)
 		Type : McAHModDirRefPEnum; (*Reference pulse selector setting*)
@@ -2397,7 +2422,8 @@ TYPE
 		mcAHMRP_USE := 1 (*Used - Reference pulse is used*)
 		);
 	McAHModRefPUseType : STRUCT (*Type mcAHMRP_USE settings*)
-		ReferencePulseBlockingDistance : LREAL; (*Distance for blocking the activation of triggering reference pulse [measurement units]*)
+		ReferencePulseBlockingDistance : LREAL; (*Distance for blocking the activation of triggering reference pulse*)
+		BlockingDistanceUnit : McAHRPUBDUEnum; (*Unit of reference pulse blocking distance*)
 	END_STRUCT;
 	McAHModRefPType : STRUCT (*Use reference pulse of encoder*)
 		Type : McAHModRefPEnum; (*Reference pulse selector setting*)
@@ -2463,7 +2489,8 @@ TYPE
 		MinimumReturnDistance : LREAL; (*Minimum return distance after the blockade is reached [measurement units]*)
 	END_STRUCT;
 	McAHModBlkRefPUseType : STRUCT (*Type mcAHMRP_USE settings*)
-		ReferencePulseBlockingDistance : LREAL; (*Distance for blocking the activation of triggering reference pulse [measurement units]*)
+		ReferencePulseBlockingDistance : LREAL; (*Distance for blocking the activation of triggering reference pulse*)
+		BlockingDistanceUnit : McAHRPUBDUEnum; (*Unit of reference pulse blocking distance*)
 	END_STRUCT;
 	McAHModBlkRefPType : STRUCT (*Use reference pulse of encoder*)
 		Type : McAHModRefPEnum; (*Reference pulse selector setting*)
